@@ -1,0 +1,10 @@
+{
+  "domain": "ha_automation_guard",
+  "name": "HA Automation Guard & YAML Doctor",
+  "version": "1.0.0",
+  "documentation": "https://ontechnologyco.github.io/ha-automation-guard/",
+  "issue_tracker": "https://github.com/OnTechnologyCo/ha-automation-guard/issues",
+  "requirements": [],
+  "codeowners": ["@OnTechnologyCo"],
+  "iot_class": "local_polling"
+}

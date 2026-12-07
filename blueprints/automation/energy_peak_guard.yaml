@@ -1,0 +1,37 @@
+blueprint:
+  name: Energy Peak Tariff Auto-Guard (HA 2026.11+)
+  description: Automatically switches off high-load appliances during peak electricity tariff windows with safe cooldown protection.
+  domain: automation
+  input:
+    tariff_sensor:
+      name: Electricity Tariff Sensor
+      selector:
+        entity:
+          domain: sensor
+    peak_threshold:
+      name: Peak Price Threshold (per kWh)
+      default: 0.35
+      selector:
+        number:
+          min: 0.05
+          max: 5.0
+          step: 0.01
+    target_switch:
+      name: High-Load Smart Plug / Switch
+      selector:
+        entity:
+          domain: switch
+
+mode: single
+
+triggers:
+  - trigger: numeric_state
+    entity_id: !input tariff_sensor
+    above: !input peak_threshold
+
+actions:
+  - action: switch.turn_off
+    target:
+      entity_id: !input target_switch
+  - delay:
+      minutes: 15

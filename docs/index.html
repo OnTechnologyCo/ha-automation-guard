@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HA Automation Guard &amp; YAML Doctor — Home Assistant 2026.11+ Linter</title>
+  <meta name="description" content="Lint Home Assistant 2026.11+ automations.yaml &amp; configuration.yaml locally: catch hardcoded secrets, legacy service:/platform: syntax, infinite loops, shell injection, and LLM Assist lock exposure." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Home Assistant 2026.11+ Marketplace</span>
+        <span class="badge badge-green">Zero Dependencies (MIT)</span>
+        <span class="badge">8 Deterministic YAML Rules</span>
+      </div>
+      <h1>HA Automation Guard &amp; YAML Doctor</h1>
+      <p class="subtitle">
+        Audit <code>automations.yaml</code> and <code>configuration.yaml</code> locally before reloading Home Assistant. Detect hardcoded secrets, deprecated <code>service:</code>/<code>platform:</code> syntax, infinite loops, shell-command injection, and unsafe Voice/LLM Assist lock exposure.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/OnTechnologyCo/ha-automation-guard/releases/latest" target="_blank" rel="noopener">Download v1.0.0 (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/OnTechnologyCo/ha-automation-guard" target="_blank" rel="noopener">View Source &amp; hacs.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="panel-grid">
+        <div>
+          <label class="label" for="yamlInput">Paste Home Assistant YAML (automations.yaml / configuration.yaml)</label>
+          <textarea id="yamlInput" rows="15" spellcheck="false"></textarea>
+          <div class="controls">
+            <button id="lintBtn" class="btn btn-primary" type="button">Run YAML Preflight</button>
+            <button id="riskyBtn" class="btn btn-secondary" type="button">Load Risky Legacy YAML</button>
+            <button id="cleanBtn" class="btn btn-secondary" type="button">Load Clean HA 2026.11 YAML</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">Live Local Result (Zero Network Calls)</div>
+          <div id="scoreBanner" class="score-banner">Ready</div>
+          <ul id="findingsList" class="findings"></ul>
+          <pre id="rawOutput" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h3>Native HA Marketplace Ready</h3>
+        <p>Includes <code>hacs.json</code> and <code>custom_components/ha_automation_guard/</code> for Home Assistant 2026.11+ built-in Marketplace.</p>
+      </article>
+      <article class="card">
+        <h3>Energy Peak Blueprint Included</h3>
+        <p>Ships with <code>energy_peak_guard.yaml</code> to safely shed high-load smart plugs during peak electricity tariffs.</p>
+      </article>
+      <article class="card">
+        <h3>More OnTechnologyCo Tools</h3>
+        <ul class="links-list">
+          <li><a href="https://ontechnologyco.github.io/agent-skills-guard/" target="_blank" rel="noopener">AgentSkills Audit Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/mcp-shield-guard/" target="_blank" rel="noopener">MCP Shield &amp; Budget Guard</a></li>
+          <li><a href="https://ontechnologyco.github.io/comfyui-workflow-guard/" target="_blank" rel="noopener">ComfyUI Workflow Guard</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2026 OnTechnologyCo &middot; HA Automation Guard &amp; YAML Doctor</span>
+    </div>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
